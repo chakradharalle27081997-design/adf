@@ -1,0 +1,16 @@
+{
+	"name": "adfolistecommere",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "3ed41388-006d-434a-b86c-4339b94e51cb",
+		"tenantId": "4c03dabd-6e81-475f-a0f2-ce2116b454ed"
+	}
+}
