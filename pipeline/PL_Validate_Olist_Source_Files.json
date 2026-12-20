@@ -76,6 +76,60 @@
 								"variableName": "SourceStatus",
 								"value": "SUCCESS"
 							}
+						},
+						{
+							"name": "CP_Source_To_Bronze",
+							"type": "Copy",
+							"dependsOn": [
+								{
+									"activity": "PASS_Source_Validation_Status",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": false,
+										"wildcardFolderPath": "csv",
+										"wildcardFileName": "*.csv",
+										"deleteFilesAfterCompletion": false
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_BRONZE_BINARY",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_Bronze_Sink_Binary",
+									"type": "DatasetReference"
+								}
+							]
 						}
 					]
 				}
